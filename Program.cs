@@ -22,18 +22,26 @@ namespace KontorNord
 
             Kalender kalender = new Kalender(new List<Booking> ());
 
-            kalender.OpretBooking(medarbejdere[1], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
-            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
-            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
-            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
-            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[1], mødelokaler[1], new TimeOnly(11, 30), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[2], mødelokaler[2], new TimeOnly(10, 00), new TimeOnly(12, 30), new DateOnly(2026, 03, 25));
+            kalender.OpretBooking(medarbejdere[3], mødelokaler[0], new TimeOnly(09, 30), new TimeOnly(13, 15), new DateOnly(2026, 06, 01));
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(08, 00), new TimeOnly(16, 00), new DateOnly(2026, 05, 20));
+            kalender.OpretBooking(medarbejdere[5], mødelokaler[2], new TimeOnly(13, 30), new TimeOnly(15, 30), new DateOnly(2026, 03, 18));
+			kalender.OpretBooking(medarbejdere[0], mødelokaler[0], new TimeOnly(14, 00), new TimeOnly(16, 30), new DateOnly(2026, 04, 20));
+			kalender.OpretBooking(medarbejdere[1], mødelokaler[1], new TimeOnly(15, 15), new TimeOnly(15, 30), new DateOnly(2026, 06, 10));
+			kalender.OpretBooking(medarbejdere[2], mødelokaler[2], new TimeOnly(10, 15), new TimeOnly(12, 15), new DateOnly(2026, 08, 01));
+			kalender.OpretBooking(medarbejdere[3], mødelokaler[0], new TimeOnly(08, 30), new TimeOnly(15, 30), new DateOnly(2027, 02, 28));
+			kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(09, 15), new TimeOnly(15, 30), new DateOnly(2026, 09, 09));
+			kalender.OpretBooking(medarbejdere[5], mødelokaler[2], new TimeOnly(16, 00), new TimeOnly(17, 30), new DateOnly(2026, 03, 31));
+			kalender.OpretBooking(medarbejdere[0], mødelokaler[0], new TimeOnly(13, 15), new TimeOnly(13, 30), new DateOnly(2026, 03, 22));
+			kalender.OpretBooking(medarbejdere[1], mødelokaler[1], new TimeOnly(15, 00), new TimeOnly(16, 30), new DateOnly(2026, 03, 20));
 
 
 
 
 
 
-            bool isRunning = true;
+			bool isRunning = true;
             while (isRunning)
             {
                 //Vis hovedmenu
