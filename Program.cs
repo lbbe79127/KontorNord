@@ -103,40 +103,41 @@ namespace KontorNord
                     case "3": //Slet booking
                         Console.WriteLine("Indtast medarbejder Id");
                         medarbejderId = int.Parse(Console.ReadLine());
-                        kalender.VisBookingerForMedarbejder(medarbejderId);
+                        int[] bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
                         Console.WriteLine("Indtast nummeret på den booking der skal slettes");
-                        int sletIndex = int.Parse(Console.ReadLine());
-                        kalender.SletBooking(sletIndex);
+                        
+                        while (true)
+                        {
+                            int sletIndex = int.Parse(Console.ReadLine())-1;
+                            if (sletIndex >= 0 && sletIndex < bookingIndex.Length)
+                            {
+                                kalender.SletBooking(bookingIndex[sletIndex]);
+                                break;
+                            } else
+                            {
+                                Console.WriteLine($"Indtast et tal mellem 1 og {bookingIndex.Length}");
+                            }
+
+                        }
                         break;
-                    case "4": //Ændre booking (?)
+                    case "4": //Ændre booking
                         Console.WriteLine("Indtast medarbejder Id");
                         medarbejderId = int.Parse(Console.ReadLine());
-                        kalender.VisBookingerForMedarbejder(medarbejderId);
+                        bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
                         Console.WriteLine("Indtast nummeret på den booking der skal ændres");
-                        sletIndex = int.Parse(Console.ReadLine());
-                        kalender.SletBooking(sletIndex);
-                        Console.WriteLine("Indtast nyt lokale (A,B eller C)");
+                        int ændreIndex = int.Parse(Console.ReadLine()) - 1;
+                        Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
                         lokaleId = Console.ReadLine()[0];
 
                         dato = DatoInput();
 
-                        Console.WriteLine("Indtast nyt starttidspunkt i formatet TTmm");
+                        Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
                         starttidString = Console.ReadLine();
                         starttid = TimeOnly.ParseExact(starttidString, "HHmm");
 
-                        Console.WriteLine("Indtast nyt sluttidspunkt i formatet TTmm");
+                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
                         sluttidString = Console.ReadLine();
                         sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
-
-                        indexForMedarbejder = -1; //Her gemmer vi hvilket nummer på medarbejderlisten, der matcher vores id
-                        foreach (Medarbejder medarbejder in medarbejdere)
-                        {
-                            if (medarbejderId == medarbejder.Id)
-                            {
-                                indexForMedarbejder = medarbejdere.IndexOf(medarbejder);
-                                break;
-                            }
-                        }
                         indexForMødelokale = -1; //Her gemmer vi hvilket nummer på mødelokalelisten, der matcher vores mødelokale
                         foreach (Mødelokale mødelokale in mødelokaler)
                         {
@@ -146,8 +147,20 @@ namespace KontorNord
                                 break;
                             }
                         }
-                        kalender.OpretBooking(medarbejdere[indexForMedarbejder], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
 
+                        while (true)
+                        {
+                            if (ændreIndex >= 0 && ændreIndex < bookingIndex.Length)
+                            {
+                                kalender.ændreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
+                                break;
+                            }
+                            else
+                            {
+                                Console.WriteLine($"Indtast et tal mellem 1 og {bookingIndex.Length}");
+                                ændreIndex = int.Parse(Console.ReadLine()) - 1;
+                            }
+                        }
                         break;
                     case "5": //Afslut program
                         Console.WriteLine("Programmet afsluttes");
