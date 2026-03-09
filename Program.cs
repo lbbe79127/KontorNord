@@ -1,4 +1,6 @@
-﻿namespace KontorNord
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace KontorNord
 {
     internal class Program
     {
@@ -17,6 +19,16 @@
             medarbejdere.Add(new Medarbejder(104, "Louise Falk"));
             medarbejdere.Add(new Medarbejder(105, "Mette Ates"));
 			medarbejdere.Add(new Medarbejder(106, "Henrik Krøll"));
+
+            Kalender kalender = new Kalender(new List<Booking> ());
+
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
+
+         
+
+
+
+
 
 			bool isRunning = true;
             while (isRunning)
