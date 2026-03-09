@@ -6,9 +6,9 @@ namespace KontorNord
 {
     public class Mødelokale
     {
-        public string Id { get; set; } //Property for id
+        public char Id { get; set; } //Property for id
 
-        public Mødelokale(string id) //Konstruktør
+        public Mødelokale(char id) //Konstruktør
         {
             Id = id;
         }

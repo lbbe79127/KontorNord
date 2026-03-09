@@ -8,9 +8,9 @@ namespace KontorNord
         {
 
             List<Mødelokale> mødelokaler = new List<Mødelokale>(); //Oprettet en liste
-            mødelokaler.Add(new Mødelokale("A")); //Tilføjet og navngivet mødelokalerne 
-			mødelokaler.Add(new Mødelokale("B"));
-			mødelokaler.Add(new Mødelokale("C"));
+            mødelokaler.Add(new Mødelokale('A')); //Tilføjet og navngivet mødelokalerne 
+			mødelokaler.Add(new Mødelokale('B'));
+			mødelokaler.Add(new Mødelokale('C'));
 
             List<Medarbejder> medarbejdere = new List<Medarbejder>();
             medarbejdere.Add(new Medarbejder(101, "Sofie Møller"));
@@ -48,12 +48,49 @@ namespace KontorNord
                     case "1": //Vis bookinger
                         break;
                     case "2": // Opret booking
+                        Console.WriteLine("Indtast medarbejder Id");
+                        int id = int.Parse(Console.ReadLine());
+
+                        Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
+                        char lokaleId = Console.ReadLine()[0];
+
+                        Console.WriteLine("Indtast dato i formatet ddMMyyyy");
+                        string datoString = Console.ReadLine();
+                        DateOnly dato = DateOnly.ParseExact(datoString, "ddMMyyyy");
+
+                        Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
+                        string starttidString = Console.ReadLine();
+                        TimeOnly starttid = TimeOnly.ParseExact(starttidString, "HHmm");
+
+                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
+                        string sluttidString = Console.ReadLine();
+                        TimeOnly sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
+
+                        int indexForMedarbejder = -1; //Her gemmer vi hvilket nummer på listen, der matcher vores id
+                        foreach (Medarbejder medarbejder in medarbejdere)
+                        {
+                            if (id == medarbejder.Id)
+                            {
+                                indexForMedarbejder = medarbejdere.IndexOf(medarbejder);
+                                break;
+                            }  
+                        }
+                        int indexForMødelokale = -1; //Her gemmer vi hvilket nummer på listen, der matcher vores mødelokale
+                        foreach (Mødelokale mødelokale in mødelokaler)
+                        {
+                            if (lokaleId == mødelokale.Id)
+                            {
+                                indexForMødelokale = mødelokaler.IndexOf(mødelokale);
+                                break;
+                            }    
+                        }
+                        kalender.OpretBooking(medarbejdere[indexForMedarbejder], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
                         break;
                     case "3": //Slet booking
                         break;
                     case "4": //Ændre booking (?)
                         break;
-                    case "5": //Afsut program
+                    case "5": //Afslut program
                         Console.WriteLine("Programmet afsluttes");
                         isRunning = false;
                         break;

@@ -29,7 +29,12 @@ namespace KontorNord
 
         public void visBookingInfo(Booking booking)
         {
-            Console.WriteLine($"{booking.Medarbejder.Navn} {booking.Mødelokale.Id} {booking.Starttid} {booking.Sluttid} {booking.Dato}");
+            Console.WriteLine($"{booking.Mødelokale.Id,-2} | {booking.Dato, -7} | {booking.Starttid, -5} | {booking.Sluttid, -5} | {booking.Medarbejder.Navn, -20}");
+        }
+
+        public void visBookingerForDato(DateOnly dato)
+        {
+
         }
     }
 }
