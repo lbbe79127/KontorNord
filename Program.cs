@@ -4,7 +4,21 @@
     {
         static void Main(string[] args)
         {
-            bool isRunning = true;
+
+            List<Mødelokale> mødelokaler = new List<Mødelokale>(); //Oprettet en liste
+            mødelokaler.Add(new Mødelokale("A")); //Tilføjet og navngivet mødelokalerne 
+			mødelokaler.Add(new Mødelokale("B"));
+			mødelokaler.Add(new Mødelokale("C"));
+
+            List<Medarbejder> medarbejdere = new List<Medarbejder>();
+            medarbejdere.Add(new Medarbejder(101, "Sofie Møller"));
+            medarbejdere.Add(new Medarbejder(102, "Amir Rahimi "));
+            medarbejdere.Add(new Medarbejder(103, "Jonas Tved"));
+            medarbejdere.Add(new Medarbejder(104, "Louise Falk"));
+            medarbejdere.Add(new Medarbejder(105, "Mette Ates"));
+			medarbejdere.Add(new Medarbejder(106, "Henrik Krøll"));
+
+			bool isRunning = true;
             while (isRunning)
             {
                 //Vis hovedmenu
@@ -41,7 +55,9 @@
                 Console.WriteLine("Tryk enter for at fortsætte");
                 Console.ReadLine();
                 Console.Clear(); //Ryd skærm efter hver kommando
+        
             } 
         }
+
     }
 }
