@@ -34,32 +34,45 @@ namespace KontorNord
 
         public void VisBookingerForDato(DateOnly dato)
         {
-            Console.WriteLine("Mødelokale |    Dato    | Starttid | Sluttid | Booket af");
-
-            foreach (Booking booking in _bookingListe) 
+            List<Booking> bookingerForDato = new List<Booking>(); //Tom liste, der skal indeholde bookinger der matcher dato
+            foreach (Booking booking in _bookingListe)
             {
                 if (booking.Dato == dato)
                 {
-                    VisBookingInfo(booking);
+                    bookingerForDato.Add(booking);
                 }
+            }
+            Console.WriteLine("Mødelokale |    Dato    | Starttid | Sluttid | Booket af\n"); //Print header til skema
+            foreach (Booking booking in PrioritetsSorteretListe(bookingerForDato)) //Bookinger for matchende datoer sorteres & info printes for hvert objekt i listen.
+            {
+                VisBookingInfo(booking);
             }
         }
         public void VisBookingerForMedarbejder(int id)
         {
-            Console.WriteLine("Nr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af");
-
+            List<Booking> bookingerForMedarbejder = new List<Booking>(); //Tom liste, der skal indeholde bookinger der matcher dato
             foreach (Booking booking in _bookingListe)
             {
                 if (booking.Medarbejder.Id == id)
                 {
-                    Console.Write($"{_bookingListe.IndexOf(booking),-3} | ");
-                    VisBookingInfo(booking);
+                    bookingerForMedarbejder.Add(booking);
                 }
+            }
+            Console.WriteLine("Nr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af\n"); //Print header til skema
+            foreach (Booking booking in PrioritetsSorteretListe(bookingerForMedarbejder)) //Bookinger for matchende medarbejder sorteres & info printes for hvert objekt i listen.
+            {
+                Console.Write($"{_bookingListe.IndexOf(booking),-3} | "); //Index printes forrest i skema, så medarbejder kan referere til bookingen
+                VisBookingInfo(booking);
             }
         }
         public void SletBooking(int index) 
         {
             _bookingListe.RemoveAt(index);
+        }
+
+        public List<Booking> PrioritetsSorteretListe(List<Booking> liste) //Liste sorteres efter prioritet: Mødelokale.Id -> Dato -> Starttid -> Sluttid
+        {
+            return liste.OrderBy(e => e.Mødelokale.Id).ThenBy(e => e.Dato).ThenBy(e => e.Starttid).ThenBy(e => e.Sluttid).ToList();
         }
     }
 }
