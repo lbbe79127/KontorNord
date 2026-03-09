@@ -22,14 +22,18 @@ namespace KontorNord
 
             Kalender kalender = new Kalender(new List<Booking> ());
 
-            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
-            kalender.visBookingInfo(kalender.GetBookingListe[0]);
+            kalender.OpretBooking(medarbejdere[1], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
+            kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly(12, 30), new DateOnly(2026, 03, 20));
 
 
 
 
 
-			bool isRunning = true;
+
+            bool isRunning = true;
             while (isRunning)
             {
                 //Vis hovedmenu
@@ -46,6 +50,10 @@ namespace KontorNord
                 switch (userInput)
                 {
                     case "1": //Vis bookinger
+                        Console.WriteLine("Indtast dato i formatet ddMMyyyy");
+                        string visDatoString = Console.ReadLine();
+                        DateOnly visDato = DateOnly.ParseExact(visDatoString, "ddMMyyyy");
+                        kalender.VisBookingerForDato(visDato);
                         break;
                     case "2": // Opret booking
                         Console.WriteLine("Indtast medarbejder Id");
@@ -87,6 +95,12 @@ namespace KontorNord
                         kalender.OpretBooking(medarbejdere[indexForMedarbejder], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
                         break;
                     case "3": //Slet booking
+                        Console.WriteLine("Indtast medarbejder Id");
+                        int medarbejderId = int.Parse(Console.ReadLine());
+                        kalender.VisBookingerForMedarbejder(medarbejderId);
+                        Console.WriteLine("Indtast nummeret på den booking der skal slettes");
+                        int sletIndex = int.Parse(Console.ReadLine());
+                        kalender.SletBooking(sletIndex);
                         break;
                     case "4": //Ændre booking (?)
                         break;

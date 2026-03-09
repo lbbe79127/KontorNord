@@ -27,14 +27,39 @@ namespace KontorNord
 
         }
 
-        public void visBookingInfo(Booking booking)
+        public void VisBookingInfo(Booking booking)
         {
-            Console.WriteLine($"{booking.Mødelokale.Id,-2} | {booking.Dato, -7} | {booking.Starttid, -5} | {booking.Sluttid, -5} | {booking.Medarbejder.Navn, -20}");
+            Console.WriteLine($"{booking.Mødelokale.Id,-10} | {booking.Dato, -8} | {booking.Starttid, -8} | {booking.Sluttid, -7} | {booking.Medarbejder.Navn}");
         }
 
-        public void visBookingerForDato(DateOnly dato)
+        public void VisBookingerForDato(DateOnly dato)
         {
+            Console.WriteLine("Mødelokale |    Dato    | Starttid | Sluttid | Booket af");
 
+            foreach (Booking booking in _bookingListe) 
+            {
+                if (booking.Dato == dato)
+                {
+                    VisBookingInfo(booking);
+                }
+            }
+        }
+        public void VisBookingerForMedarbejder(int id)
+        {
+            Console.WriteLine("Nr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af");
+
+            foreach (Booking booking in _bookingListe)
+            {
+                if (booking.Medarbejder.Id == id)
+                {
+                    Console.Write($"{_bookingListe.IndexOf(booking),-3} | ");
+                    VisBookingInfo(booking);
+                }
+            }
+        }
+        public void SletBooking(int index) 
+        {
+            _bookingListe.RemoveAt(index);
         }
     }
 }
