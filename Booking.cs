@@ -21,5 +21,6 @@ namespace KontorNord
             Sluttid = sluttid;
             Dato = dato;
         }
+
     }
 }

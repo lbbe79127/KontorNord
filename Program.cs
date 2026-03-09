@@ -23,8 +23,7 @@ namespace KontorNord
             Kalender kalender = new Kalender(new List<Booking> ());
 
             kalender.OpretBooking(medarbejdere[4], mødelokaler[1], new TimeOnly(11, 25), new TimeOnly( 12, 30), new DateOnly(2026, 03, 20));
-
-         
+            kalender.visBookingInfo(kalender.GetBookingListe[0]);
 
 
 

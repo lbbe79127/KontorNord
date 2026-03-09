@@ -26,5 +26,10 @@ namespace KontorNord
             _bookingListe.Add(new Booking(medarbejder, mødelokale,starttid, sluttid,dato));
 
         }
+
+        public void visBookingInfo(Booking booking)
+        {
+            Console.WriteLine($"{booking.Medarbejder.Navn} {booking.Mødelokale.Id} {booking.Starttid} {booking.Sluttid} {booking.Dato}");
+        }
     }
 }
