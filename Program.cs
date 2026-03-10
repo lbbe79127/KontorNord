@@ -130,6 +130,13 @@ namespace KontorNord
                         Console.WriteLine("Indtast medarbejder Id");
                         medarbejderId = int.Parse(Console.ReadLine());
                         bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
+
+                        if (bookingIndex.Length == 0)
+                        {
+                            Console.WriteLine("Du har ikke oprettet nogle bookinger");
+                            break;
+                        }
+
                         Console.WriteLine("Indtast nummeret på den booking der skal ændres");
                         int ændreIndex = int.Parse(Console.ReadLine()) - 1;
                         Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
