@@ -104,6 +104,12 @@ namespace KontorNord
                         Console.WriteLine("Indtast medarbejder Id");
                         medarbejderId = int.Parse(Console.ReadLine());
                         int[] bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
+                        if (bookingIndex.Length == 0)
+                        {
+                            Console.WriteLine("Du har ikke oprettet nogle bookinger");
+                            break;
+                        }
+
                         Console.WriteLine("Indtast nummeret på den booking der skal slettes");
                         
                         while (true)
@@ -152,7 +158,7 @@ namespace KontorNord
                         {
                             if (ændreIndex >= 0 && ændreIndex < bookingIndex.Length)
                             {
-                                kalender.ændreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
+                                kalender.ÆndreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
                                 break;
                             }
                             else
