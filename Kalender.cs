@@ -48,7 +48,7 @@ namespace KontorNord
                 VisBookingInfo(booking);
             }
         }
-        public void VisBookingerForMedarbejder(int id)
+        public int[] VisBookingerForMedarbejder(int id)
         {
             List<Booking> bookingerForMedarbejder = new List<Booking>(); //Tom liste, der skal indeholde bookinger der matcher dato
             foreach (Booking booking in _bookingListe)
@@ -58,16 +58,32 @@ namespace KontorNord
                     bookingerForMedarbejder.Add(booking);
                 }
             }
+
+            int[] bookingNr = new int[bookingerForMedarbejder.Count()]; // Array til at gemme index på bookingen
+            int index = 0;
+
             Console.WriteLine("Nr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af\n"); //Print header til skema
+            
             foreach (Booking booking in PrioritetsSorteretListe(bookingerForMedarbejder)) //Bookinger for matchende medarbejder sorteres & info printes for hvert objekt i listen.
             {
-                Console.Write($"{_bookingListe.IndexOf(booking),-3} | "); //Index printes forrest i skema, så medarbejder kan referere til bookingen
+                bookingNr[index] = _bookingListe.IndexOf(booking); // index i bookinglisten gemmes i bookingNr
+                index++;
+                Console.Write($"{(index),-3} | "); //Bookinger nummereres, startende med 1, så medarbejder kan referere til bookingen via arrayet bookingNr
                 VisBookingInfo(booking);
             }
+            return bookingNr;
         }
-        public void SletBooking(int index) 
+        public void SletBooking(int index)
         {
             _bookingListe.RemoveAt(index);
+        }
+
+        public void ændreBooking(int index, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
+        {
+            _bookingListe[index].Mødelokale = mødelokale;
+            _bookingListe[index].Starttid = starttid;
+            _bookingListe[index].Sluttid = sluttid;
+            _bookingListe[index].Dato = dato;
         }
 
         public List<Booking> PrioritetsSorteretListe(List<Booking> liste) //Liste sorteres efter prioritet: Mødelokale.Id -> Dato -> Starttid -> Sluttid

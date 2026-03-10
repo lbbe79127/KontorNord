@@ -1,9 +1,11 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Reflection.Metadata.Ecma335;
+using System.Security.Cryptography.X509Certificates;
 
 namespace KontorNord
 {
     internal class Program
     {
+        
         static void Main(string[] args)
         {
 
@@ -58,21 +60,17 @@ namespace KontorNord
                 switch (userInput)
                 {
                     case "1": //Vis bookinger
-                        Console.WriteLine("Indtast dato i formatet ddMMyyyy");
-                        string visDatoString = Console.ReadLine();
-                        DateOnly visDato = DateOnly.ParseExact(visDatoString, "ddMMyyyy");
-                        kalender.VisBookingerForDato(visDato);
+                        DateOnly dato = DatoInput();
+                        kalender.VisBookingerForDato(dato);
                         break;
                     case "2": // Opret booking
                         Console.WriteLine("Indtast medarbejder Id");
-                        int id = int.Parse(Console.ReadLine());
+                        int medarbejderId = int.Parse(Console.ReadLine());
 
                         Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
                         char lokaleId = Console.ReadLine()[0];
 
-                        Console.WriteLine("Indtast dato i formatet ddMMyyyy");
-                        string datoString = Console.ReadLine();
-                        DateOnly dato = DateOnly.ParseExact(datoString, "ddMMyyyy");
+                        dato = DatoInput();
 
                         Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
                         string starttidString = Console.ReadLine();
@@ -82,16 +80,16 @@ namespace KontorNord
                         string sluttidString = Console.ReadLine();
                         TimeOnly sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
 
-                        int indexForMedarbejder = -1; //Her gemmer vi hvilket nummer på listen, der matcher vores id
+                        int indexForMedarbejder = -1; //Her gemmer vi hvilket nummer på medarbejderlisten, der matcher vores id
                         foreach (Medarbejder medarbejder in medarbejdere)
                         {
-                            if (id == medarbejder.Id)
+                            if (medarbejderId == medarbejder.Id)
                             {
                                 indexForMedarbejder = medarbejdere.IndexOf(medarbejder);
                                 break;
                             }  
                         }
-                        int indexForMødelokale = -1; //Her gemmer vi hvilket nummer på listen, der matcher vores mødelokale
+                        int indexForMødelokale = -1; //Her gemmer vi hvilket nummer på mødelokalelisten, der matcher vores mødelokale
                         foreach (Mødelokale mødelokale in mødelokaler)
                         {
                             if (lokaleId == mødelokale.Id)
@@ -104,13 +102,65 @@ namespace KontorNord
                         break;
                     case "3": //Slet booking
                         Console.WriteLine("Indtast medarbejder Id");
-                        int medarbejderId = int.Parse(Console.ReadLine());
-                        kalender.VisBookingerForMedarbejder(medarbejderId);
+                        medarbejderId = int.Parse(Console.ReadLine());
+                        int[] bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
                         Console.WriteLine("Indtast nummeret på den booking der skal slettes");
-                        int sletIndex = int.Parse(Console.ReadLine());
-                        kalender.SletBooking(sletIndex);
+                        
+                        while (true)
+                        {
+                            int sletIndex = int.Parse(Console.ReadLine())-1;
+                            if (sletIndex >= 0 && sletIndex < bookingIndex.Length)
+                            {
+                                kalender.SletBooking(bookingIndex[sletIndex]);
+                                break;
+                            } else
+                            {
+                                Console.WriteLine($"Indtast et tal mellem 1 og {bookingIndex.Length}");
+                            }
+
+                        }
                         break;
-                    case "4": //Ændre booking (?)
+                    case "4": //Ændre booking
+                        Console.WriteLine("Indtast medarbejder Id");
+                        medarbejderId = int.Parse(Console.ReadLine());
+                        bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
+                        Console.WriteLine("Indtast nummeret på den booking der skal ændres");
+                        int ændreIndex = int.Parse(Console.ReadLine()) - 1;
+                        Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
+                        lokaleId = Console.ReadLine()[0];
+
+                        dato = DatoInput();
+
+                        Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
+                        starttidString = Console.ReadLine();
+                        starttid = TimeOnly.ParseExact(starttidString, "HHmm");
+
+                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
+                        sluttidString = Console.ReadLine();
+                        sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
+                        indexForMødelokale = -1; //Her gemmer vi hvilket nummer på mødelokalelisten, der matcher vores mødelokale
+                        foreach (Mødelokale mødelokale in mødelokaler)
+                        {
+                            if (lokaleId == mødelokale.Id)
+                            {
+                                indexForMødelokale = mødelokaler.IndexOf(mødelokale);
+                                break;
+                            }
+                        }
+
+                        while (true)
+                        {
+                            if (ændreIndex >= 0 && ændreIndex < bookingIndex.Length)
+                            {
+                                kalender.ændreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
+                                break;
+                            }
+                            else
+                            {
+                                Console.WriteLine($"Indtast et tal mellem 1 og {bookingIndex.Length}");
+                                ændreIndex = int.Parse(Console.ReadLine()) - 1;
+                            }
+                        }
                         break;
                     case "5": //Afslut program
                         Console.WriteLine("Programmet afsluttes");
@@ -128,6 +178,15 @@ namespace KontorNord
         
             } 
         }
-
+        public static DateOnly DatoInput() 
+        {
+            Console.WriteLine("Indtast dato i formatet ddMMyyyy");
+            string visDatoString = Console.ReadLine();
+            DateOnly dato = DateOnly.ParseExact(visDatoString, "ddMMyyyy");
+            return dato;
+        }
+        
+        
     }
 }
+
