@@ -1,4 +1,6 @@
-﻿using System.Reflection.Metadata.Ecma335;
+﻿using System.Globalization;
+using System.Reflection;
+using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography.X509Certificates;
 
 namespace KontorNord
@@ -47,6 +49,7 @@ namespace KontorNord
             while (isRunning)
             {
                 //Vis hovedmenu
+                Console.Clear(); //Ryd skærm efter hver kommando
                 Console.WriteLine("--- HOVEDMENU ---\n");
                 Console.WriteLine("1) Vis bookinger");
                 Console.WriteLine("2) Opret booking");
@@ -60,26 +63,16 @@ namespace KontorNord
                 switch (userInput)
                 {
                     case "1": //Vis bookinger
+                        Console.WriteLine();
                         DateOnly dato = DatoInput();
                         kalender.VisBookingerForDato(dato);
                         break;
+
                     case "2": // Opret booking
-                        Console.WriteLine("Indtast medarbejder Id");
-                        int medarbejderId = int.Parse(Console.ReadLine());
-
-                        Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
-                        char lokaleId = Console.ReadLine()[0];
-
+                        int medarbejderId = MedarbejderIdInput();
+                        char lokaleId = LokaleIdInput();
                         dato = DatoInput();
-
-                        Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
-                        string starttidString = Console.ReadLine();
-                        TimeOnly starttid = TimeOnly.ParseExact(starttidString, "HHmm");
-
-                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
-                        string sluttidString = Console.ReadLine();
-                        TimeOnly sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
-
+                        var tidsrum = TidsrumInput();
                         int indexForMedarbejder = -1; //Her gemmer vi hvilket nummer på medarbejderlisten, der matcher vores id
                         foreach (Medarbejder medarbejder in medarbejdere)
                         {
@@ -98,20 +91,18 @@ namespace KontorNord
                                 break;
                             }    
                         }
-                        kalender.OpretBooking(medarbejdere[indexForMedarbejder], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
+                        kalender.OpretBooking(medarbejdere[indexForMedarbejder], mødelokaler[indexForMødelokale], tidsrum.starttid, tidsrum.sluttid, dato);
                         break;
+
                     case "3": //Slet booking
-                        Console.WriteLine("Indtast medarbejder Id");
-                        medarbejderId = int.Parse(Console.ReadLine());
-                        int[] bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
+                        medarbejderId = MedarbejderIdInput();
+                        int[] bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med bookingernes index i bookinglisten
                         if (bookingIndex.Length == 0)
                         {
-                            Console.WriteLine("Du har ikke oprettet nogle bookinger");
+                            Console.WriteLine("\nDu har ikke oprettet nogle bookinger");
                             break;
                         }
-
-                        Console.WriteLine("Indtast nummeret på den booking der skal slettes");
-                        
+                        Console.WriteLine("\nIndtast nummeret på den booking der skal slettes");
                         while (true)
                         {
                             int sletIndex = int.Parse(Console.ReadLine())-1;
@@ -126,31 +117,20 @@ namespace KontorNord
 
                         }
                         break;
-                    case "4": //Ændre booking
-                        Console.WriteLine("Indtast medarbejder Id");
-                        medarbejderId = int.Parse(Console.ReadLine());
-                        bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
 
+                    case "4": //Ændre booking
+                        medarbejderId = MedarbejderIdInput();
+                        bookingIndex = kalender.VisBookingerForMedarbejder(medarbejderId); // Vis medarbejderens bookinger og hent et array med deres index i bookinglisten
                         if (bookingIndex.Length == 0)
                         {
-                            Console.WriteLine("Du har ikke oprettet nogle bookinger");
+                            Console.WriteLine("\nDu har ikke oprettet nogle bookinger");
                             break;
                         }
-
-                        Console.WriteLine("Indtast nummeret på den booking der skal ændres");
+                        Console.WriteLine("\nIndtast nummeret på den booking der skal ændres");
                         int ændreIndex = int.Parse(Console.ReadLine()) - 1;
-                        Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
-                        lokaleId = Console.ReadLine()[0];
-
+                        lokaleId = LokaleIdInput();
                         dato = DatoInput();
-
-                        Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
-                        starttidString = Console.ReadLine();
-                        starttid = TimeOnly.ParseExact(starttidString, "HHmm");
-
-                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
-                        sluttidString = Console.ReadLine();
-                        sluttid = TimeOnly.ParseExact(sluttidString, "HHmm");
+                        tidsrum = TidsrumInput();
                         indexForMødelokale = -1; //Her gemmer vi hvilket nummer på mødelokalelisten, der matcher vores mødelokale
                         foreach (Mødelokale mødelokale in mødelokaler)
                         {
@@ -160,12 +140,11 @@ namespace KontorNord
                                 break;
                             }
                         }
-
                         while (true)
                         {
                             if (ændreIndex >= 0 && ændreIndex < bookingIndex.Length)
                             {
-                                kalender.ÆndreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], starttid, sluttid, dato);
+                                kalender.ÆndreBooking(bookingIndex[ændreIndex], mødelokaler[indexForMødelokale], tidsrum.starttid, tidsrum.sluttid, dato);
                                 break;
                             }
                             else
@@ -175,19 +154,21 @@ namespace KontorNord
                             }
                         }
                         break;
+
                     case "5": //Afslut program
-                        Console.WriteLine("Programmet afsluttes");
+                        Console.WriteLine("\nProgrammet afsluttes");
                         isRunning = false;
                         break;
+
                     default:
-                        Console.WriteLine("Ugyldig indtastning");
+                        Console.WriteLine("\nUgyldig indtastning");
                         break;
                 }
 
                 //Pause før gå videre
-                Console.WriteLine("Tryk enter for at fortsætte");
+                Console.WriteLine("\nTryk enter for at fortsætte");
                 Console.ReadLine();
-                Console.Clear(); //Ryd skærm efter hver kommando
+                
         
             } 
         }
@@ -198,8 +179,69 @@ namespace KontorNord
             DateOnly dato = DateOnly.ParseExact(visDatoString, "ddMMyyyy");
             return dato;
         }
-        
-        
+        public static int MedarbejderIdInput()
+        {
+            Console.WriteLine("\nIndtast medarbejder Id");
+            int medarbejderId = int.Parse(Console.ReadLine());
+            return medarbejderId;
+        }
+        public static char LokaleIdInput()
+        {
+            while (true)
+            {
+                Console.WriteLine("Hvilket lokale vil du booke? (A,B eller C)");
+                char lokaleId = Char.ToUpper(Console.ReadLine()[0]);
+                if (lokaleId == 'A' || lokaleId == 'B' || lokaleId == 'C')
+                {
+                    return lokaleId;
+                }
+                else
+                {
+                    Console.WriteLine("Ugyldig indtastning, prøv igen");
+                }
+            }
+        }
+        public static (TimeOnly starttid, TimeOnly sluttid) TidsrumInput() // Henter starttid og sluttid
+        {
+            while (true) // Bliv ved at spørge, indtil starttid indtastes i det rigtige format
+            {
+                bool erStartFørSlut = true; // Når starttid og sluttid er indtastet i det rigtige format, undersøges om starttid er før sluttid
+                Console.WriteLine("Indtast starttidspunkt i formatet TTmm");
+                string starttidString = Console.ReadLine();
+                if (TimeOnly.TryParseExact(starttidString, "HHmm", out TimeOnly starttid)) // Tildeler en værdi til starttid og returnerer true, hvis startidString har det rigtige format
+                {
+                    while (true) // Bliv ved at spørge, indtil sluttid indtastes i det rigtige format
+                    {
+                        Console.WriteLine("Indtast sluttidspunkt i formatet TTmm");
+                        string sluttidString = Console.ReadLine();
+                        if (TimeOnly.TryParseExact(sluttidString, "HHmm", out TimeOnly sluttid))
+                        {
+                            if (starttid < sluttid)
+                            {
+                                return (starttid, sluttid);
+                            }
+                            else
+                            {
+                                erStartFørSlut = false;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Forkert format, prøv igen");
+                        }
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Forkert format, prøv igen");
+                }
+                if (!erStartFørSlut)
+                {
+                    Console.WriteLine("Starttidspunkt skal være før sluttidspunkt, prøv igen");
+                }
+            }
+        }
     }
 }
 

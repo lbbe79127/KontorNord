@@ -24,7 +24,7 @@ namespace KontorNord
         public void OpretBooking(Medarbejder medarbejder, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
         {
             _bookingListe.Add(new Booking(medarbejder, mødelokale,starttid, sluttid,dato));
-
+            Console.WriteLine($"{medarbejder.Navn}, du har booket lokale {mødelokale.Id} d. {dato} fra {starttid}-{sluttid}");
         }
 
         public void VisBookingInfo(Booking booking)
@@ -62,7 +62,7 @@ namespace KontorNord
             int[] bookingNr = new int[bookingerForMedarbejder.Count()]; // Array til at gemme index på bookingen
             int index = 0;
 
-            Console.WriteLine("Nr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af\n"); //Print header til skema
+            Console.WriteLine("\nNr. | Mødelokale |    Dato    | Starttid | Sluttid | Booket af\n"); //Print header til skema
             
             foreach (Booking booking in PrioritetsSorteretListe(bookingerForMedarbejder)) //Bookinger for matchende medarbejder sorteres & info printes for hvert objekt i listen.
             {
@@ -75,15 +75,20 @@ namespace KontorNord
         }
         public void SletBooking(int bookingNr)
         {
+            Booking b = _bookingListe[bookingNr];
+            Console.WriteLine($"\n{b.Medarbejder.Navn}, du har slettet din booking af lokale {b.Mødelokale.Id} d.{b.Dato} fra {b.Starttid}-{b.Sluttid}\n");
             _bookingListe.RemoveAt(bookingNr);
         }
 
         public void ÆndreBooking(int bookingNr, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
         {
-            _bookingListe[bookingNr].Mødelokale = mødelokale;
-            _bookingListe[bookingNr].Starttid = starttid;
-            _bookingListe[bookingNr].Sluttid = sluttid;
-            _bookingListe[bookingNr].Dato = dato;
+            Booking b = _bookingListe[bookingNr];
+            b.Mødelokale = mødelokale;
+            b.Starttid = starttid;
+            b.Sluttid = sluttid;
+            b.Dato = dato;
+            Console.WriteLine($"\n{b.Medarbejder.Navn}, du har ændret din booking til lokale {b.Mødelokale.Id} d.{b.Dato} fra {b.Starttid}-{b.Sluttid}\n");
+
         }
 
         public List<Booking> PrioritetsSorteretListe(List<Booking> liste) //Liste sorteres efter prioritet: Mødelokale.Id -> Dato -> Starttid -> Sluttid
