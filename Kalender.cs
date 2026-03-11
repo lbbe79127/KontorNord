@@ -48,12 +48,12 @@ namespace KontorNord
                 VisBookingInfo(booking);
             }
         }
-        public int[] VisBookingerForMedarbejder(int id)
+        public int[] VisBookingerForMedarbejder(int medarbejderId)
         {
             List<Booking> bookingerForMedarbejder = new List<Booking>(); //Tom liste, der skal indeholde bookinger der matcher dato
             foreach (Booking booking in _bookingListe)
             {
-                if (booking.Medarbejder.Id == id)
+                if (booking.Medarbejder.Id == medarbejderId)
                 {
                     bookingerForMedarbejder.Add(booking);
                 }
@@ -73,17 +73,17 @@ namespace KontorNord
             }
             return bookingNr;
         }
-        public void SletBooking(int index)
+        public void SletBooking(int bookingNr)
         {
-            _bookingListe.RemoveAt(index);
+            _bookingListe.RemoveAt(bookingNr);
         }
 
-        public void ændreBooking(int index, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
+        public void ÆndreBooking(int bookingNr, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
         {
-            _bookingListe[index].Mødelokale = mødelokale;
-            _bookingListe[index].Starttid = starttid;
-            _bookingListe[index].Sluttid = sluttid;
-            _bookingListe[index].Dato = dato;
+            _bookingListe[bookingNr].Mødelokale = mødelokale;
+            _bookingListe[bookingNr].Starttid = starttid;
+            _bookingListe[bookingNr].Sluttid = sluttid;
+            _bookingListe[bookingNr].Dato = dato;
         }
 
         public List<Booking> PrioritetsSorteretListe(List<Booking> liste) //Liste sorteres efter prioritet: Mødelokale.Id -> Dato -> Starttid -> Sluttid
