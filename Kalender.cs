@@ -24,7 +24,7 @@ namespace KontorNord
         public void OpretBooking(Medarbejder medarbejder, Mødelokale mødelokale, TimeOnly starttid, TimeOnly sluttid, DateOnly dato)
         {
             _bookingListe.Add(new Booking(medarbejder, mødelokale,starttid, sluttid,dato));
-            Console.WriteLine($"{medarbejder.Navn}, du har booket lokale {mødelokale.Id} d. {dato} fra {starttid}-{sluttid}");
+            Console.WriteLine($"\n{medarbejder.Navn}, du har booket lokale {mødelokale.Id} d. {dato} fra {starttid}-{sluttid}");
         }
 
         public void VisBookingInfo(Booking booking)
